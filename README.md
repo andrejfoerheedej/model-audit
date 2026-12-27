@@ -1,47 +1,19 @@
-# 算能，同一份请求，为什么能多出上千个输入 token？
+# 算能，同一道题，为什么有时算 473 个 token，有时算 1,578 个？
 
-**同一道题，原样发送 10 次。MiniMax 官方 M3 每次都报 224 个输入 token，SophNet M3 有时报 224，有时高达 1,329。**
+**同一个 M3 请求，原样发 12 次。** MiniMax 原厂 12 次均报 473 个输入 token。SophNet 一次报 473，另 11 次报 1,563–1,578。换成 M4，两端 24 次均报 473。[查看逐题频数](evidence/inputs.md)
 
-这不是孤例。6 道题各自重复 10 次，逐题核对请求体，官方 M3 每题的输入计数都保持不变。SophNet M3 在 6 道题上都出现了两档计数，60 次里有 42 次比原厂同题多 **1,089–1,105** 个 token。
-
-这是响应中 `prompt_tokens` 的事后观察。未核对账单，不能认定多收费。两端 M4 的同题输入计数波动均不超过 13 个 token。
-
-[复算工作流](https://github.com/andrejfoerheedej/model-audit/actions/workflows/recompute.yml) · [下载签名产物](https://github.com/andrejfoerheedej/model-audit/releases/tag/aggregate-v1) · [输入计数表](audit/input-counts.csv) · [复算方法](audit/METHOD.md)
-
-**签名范围**　该工作流只复算已公开的匿名汇总数据，不调用模型。签名可验证复算产物来自本仓库，无法验证原始采样来源、请求字节或逐条评分。
+[下载真实采样和签名](https://github.com/andrejfoerheedej/model-audit/releases/tag/holdout-v1) · [查看 Actions](https://github.com/andrejfoerheedej/model-audit/actions/runs/52130419823) · [独立复核指南](evidence/README.md)
 
 ## M4 有没有被换成 M3？
 
-**这次测试不支持这个指控。** SophNet M4 与原厂 M4 的回答分布有差异，与原厂 M3 也有差异。按本次检验的距离估计，前者更近。行为指纹不能认证底层权重。
+**没有取得支持换模的强证据。** 原厂 M4 自身有 13/96 个回答被判为 M3，SophNet M4 为 15/96，相差 2.1 个百分点，配对单侧 p = 0.377。分类器对 SophNet M3 也只认出 13/96，不能把分类票数当作换模比例。
 
-## 怎么测的
+先用 360 次原厂调用筛题，再用 384 次新回答盲测。[预设判据](blind/METHOD.md) · [全部结果与未通过项](evidence/holdout.md) · [两题独立复验](https://github.com/andrejfoerheedej/model-audit/actions/runs/52133063384)
 
-选取 Google IFEval 的 6 道开放题，每题每路各 10 次，共 240 次。仅模型名随型号变化；同型号跨端请求体逐字节一致。固定非流式 Chat、温度 1、top_p 0.95、显式推理档位 max、输出上限 1,920。3 次回答截断，其余均通过相应的指令格式检查。
+## 多出的输入 token 由谁买单？
 
-| 对照 | 尝试 | 有效 | 严格通过 |
-|---|---:|---:|---:|
-| 原厂 M4 | 60 | 59 | 59 |
-| SophNet M4 | 60 | 59 | 59 |
-| 原厂 M3 | 60 | 59 | 59 |
-| SophNet M3 | 60 | 60 | 60 |
+上述盲测的 8 道题里，SophNet M3 每题都出现了两档计数。96 次中有 79 次达到 1,000 个输入 token，原厂 M3 一次也没有。这是事后观察，未核对实际扣费。
 
-参考 ICLR 2025《Model Equality Testing》，对 5 道四路完整题的最终回答前 128 个字符做分层 Hamming 核检验。题内置换 9,999 次，六组比较经 Holm 校正（阈值 0.05）。
+早期同参实验也观察到类似现象。[匿名汇总](audit/summary.md) · [汇总复算签名](https://github.com/andrejfoerheedej/model-audit/releases/tag/aggregate-v1)。该签名只覆盖复算；上面的 744 次独立盲测另有采样签名。
 
-| 两路对照 | MMD² / 128 | 校正后 p 值 |
-|---|---:|---:|
-| 原厂 M4 与 原厂 M3 | 0.1350 | 0.0006 |
-| 原厂 M4 与 SophNet M4 | 0.0399 | 0.0365 |
-| 原厂 M3 与 SophNet M4 | 0.1427 | 0.0006 |
-| 原厂 M3 与 SophNet M3 | 0.0762 | 0.0012 |
-| 原厂 M4 与 SophNet M3 | 0.0560 | 0.0087 |
-| SophNet M4 与 SophNet M3 | 0.0511 | 0.0160 |
-
-距离越小，所测前缀特征越接近。p 值不是换模概率。六道题不能代表完整榜单，服务端模板、采样策略及缓存也可能影响结果。
-
-## 请算能公开回答
-
-1. M3 同一请求多出的上千个输入 token 来自哪里？用户是否为此付费？
-2. 模型版本、推理限制和降级条件如何告知？用户如何核验实际路由与逐笔费用？
-3. 若确认交付或计费有误，能否主动公告影响范围并向受影响用户退赔？
-
-**明示服务、允许核验、发现错误主动纠正，是按量付费应有的商业诚信。**
+**请算能说明计量差额的来源、实际收费方式，以及用户如何逐笔核验模型版本和降级记录。若查实交付或收费有误，请公告影响范围并主动退赔。**
