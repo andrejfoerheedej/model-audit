@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Audit two-item confirmation records without importing or executing package code.
 
-Run as python3 -B secondary/verify_confirm.py UNPACKED offline|live.
-Only reads UNPACKED/confirm. The result concerns consistency, not provenance.
+Run as python3 -B evidence/verify_confirm.py UNPACKED offline|live.
+Reads the fixed manifest and response records. For Messages use --messages. The result concerns consistency, not provenance.
 """
 import argparse
 from collections import Counter
@@ -65,6 +65,13 @@ def decode(row):
         x = row[field]
         check(x is None or (type(x) is int and 0 <= x <= maximum), "invalid metadata")
     state, letter = row["state"], row["answer"]
+    if 'echo' in row:
+        check(row['echo'] in (None,'MiniMax-M4','MiniMax-M3','minimax-m3','minimax-m4','other'), 'echo category')
+        if state == 'mismatch':
+            check(letter is None and row['http']==200 and row['echo'].lower()!='minimax-m'+row['arm'][-1], 'mismatch')
+            return 'no_answer'
+        if state in ('ok','length','unscored'):
+            check(row['echo'] and row['echo'].lower()=='minimax-m'+row['arm'][-1], 'unexpected model')
     if state == "ok":
         check(row["http"] == 200 and row["prompt_tokens"] is not None
               and row["completion_tokens"] is not None and isinstance(letter, str)
@@ -187,7 +194,7 @@ def compute(data, mode):
 
 
 def verify(unpacked, mode):
-    root = unpacked / "confirm"
+    root = unpacked / ("messages" if "echo" in FIELDS else "confirm")
     folder = root / mode
     check(not root.is_symlink() and not folder.is_symlink(), "invalid directory")
     checksums = read(root / "CHECKSUMS")
@@ -212,7 +219,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("mode", choices=["offline", "live"])
+    parser.add_argument("--messages", action="store_true")
     options = parser.parse_args()
+    if options.messages:
+        MANIFEST = "1dbaa33eb3ee331a3e4238f2946a538d046743849d758045edb57f906abb4aca"
+        FIELDS.add("echo")
     try:
         print(json.dumps(verify(options.directory, options.mode), sort_keys=True))
     except Failure as exc:

@@ -50,6 +50,28 @@ python3 -B evidence/strata.py "$d/run" | cmp - evidence/strata.md
 
 `verified: true` 表示内部统计与报告吻合。`all_gates: false` 表示没有满足预设的强证据门槛。两者可以同时成立。
 
+## 复核 Messages 对照
+
+先审阅[原始判据](../messages/PLAN.md)、[完整结果](messages.md)和[独立复算脚本](verify_confirm.py)。以下命令在仓库根目录执行，使用 Python 3.11+、GitHub CLI、curl 和 unzip。只下载公开材料，不调用模型服务，无需模型密钥。
+
+```bash
+set -euo pipefail
+repo=andrejfoerheedej/model-audit
+d=$(mktemp -d)
+for f in messages-live.zip messages-live.sigstore.json; do
+  curl -fsSL "https://github.com/$repo/releases/download/messages-v1/$f" -o "$d/$f"
+done
+gh attestation verify "$d/messages-live.zip" --repo "$repo" \
+  --source-digest 13cc57549873e25b70abe9e4fbddc9528aebb97e \
+  --cert-identity "https://github.com/$repo/.github/workflows/messages.yml@refs/heads/main" \
+  --deny-self-hosted-runners --bundle "$d/messages-live.sigstore.json"
+unzip -q "$d/messages-live.zip" -d "$d/run"
+python3 -B evidence/verify_confirm.py "$d/run" live --messages
+python3 -B evidence/messages_review.py "$d/run" | cmp - evidence/messages.md
+```
+
+`verified: true` 表示内部统计与报告吻合。`all_gates: false` 表示没有满足预设的强证据门槛。两者可以同时成立。
+
 ## 数据保护与证据范围
 
 只使用公开题目，公开特征不含 API 密钥、请求号、回答原文或逐条时间。保留分组和重复序号以便核对统计。公开题目及相近统计可被关联。GitHub 签名认证的是采样程序与产物的关系，未独立证明服务端权重或路由。若需证明特定请求实际走了哪一版模型，仍需平台可核验的路由、降级及部署记录。
