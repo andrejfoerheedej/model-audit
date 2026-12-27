@@ -1,0 +1,218 @@
+[
+  {
+    "id": "I01",
+    "prompt": "Invent a funny tagline for a local comedy show, and put your whole response in double quotes.",
+    "answer": null,
+    "key": 2015
+  },
+  {
+    "id": "I02",
+    "prompt": "Make the sentence “The bus arrived at the station” sound more interesting. Avoid using the word “station”.",
+    "answer": null,
+    "key": 1629
+  },
+  {
+    "id": "I03",
+    "prompt": "Write a haiku about a lion that includes the keywords \"forests\" and \"riddle\". Refrain from using commas in your haiku.",
+    "answer": null,
+    "key": 1508
+  },
+  {
+    "id": "I04",
+    "prompt": "Write a riddle for kids about auspices but make sure you don't use any commas.",
+    "answer": null,
+    "key": 1162
+  },
+  {
+    "id": "I05",
+    "prompt": "Please provide a short, funny list of ways to pass time at work. End with the exact phrase Is there anything else I can help with?",
+    "answer": null,
+    "key": 3001
+  },
+  {
+    "id": "I06",
+    "prompt": "Can you give me two different formal alternatives to \"What's up? I'm going to the beach today\" and do not use any commas in your response.",
+    "answer": null,
+    "key": 1187
+  },
+  {
+    "id": "I07",
+    "prompt": "Write a riddle for the word \"façade\" that contains at least 3 italic text phrases in markdown syntax, i.e *italic text*.",
+    "answer": null,
+    "key": 1886
+  },
+  {
+    "id": "I08",
+    "prompt": "Write a professional haiku in English for moms about an inspirational chorus teacher. It should include the phrase \"singing is life\" and be in all lowercase letters. No capital letters are allowed.",
+    "answer": null,
+    "key": 2517
+  },
+  {
+    "id": "I09",
+    "prompt": "Write a quiz about bits that includes the word elephant at least 3 times.",
+    "answer": null,
+    "key": 3091
+  },
+  {
+    "id": "I10",
+    "prompt": "Create an ad copy by expanding \"Get 40 miles per gallon on the highway\" in the form of a QA with a weird style. Your response should contain less than 8 sentences. Do not include keywords 'mileage' or 'fuel' in your response.",
+    "answer": null,
+    "key": 3362
+  },
+  {
+    "id": "I11",
+    "prompt": "Write a template with less than 7 sentences for how to calculate the offset of an element in an array.",
+    "answer": null,
+    "key": 2266
+  },
+  {
+    "id": "I12",
+    "prompt": "The opposite of youth is not age, but ...? Highlight at least 2 sections in your answer with markdown, i.e. *highlighted section*.",
+    "answer": null,
+    "key": 2752
+  },
+  {
+    "id": "I13",
+    "prompt": "Write a serious riddle about trips and stitches in a poem style that includes at least 15 words in all capital letters.",
+    "answer": null,
+    "key": 2820
+  },
+  {
+    "id": "I14",
+    "prompt": "Could you tell me what kind of balls are used in tennis? I would like the answer in the form of a medieval style poem with a P.P.S at the end.",
+    "answer": null,
+    "key": 1537
+  },
+  {
+    "id": "I15",
+    "prompt": "What is the answer to the riddle that asks what you can catch but not throw, and what you can throw but not catch? The entire reply must be less than 20 words and contain a title in double angular brackets, i.e. <<title>>.",
+    "answer": null,
+    "key": 3442
+  },
+  {
+    "id": "I16",
+    "prompt": "Write a poem about two people who meet in a coffee shop and end your entire response with the exact phrase \"Is there anything else I can help with?\"",
+    "answer": null,
+    "key": 1220
+  },
+  {
+    "id": "I17",
+    "prompt": "Explain to a group of elementary school students why we have seasons. You should add a postscript starting with P.S. at the end of your response.",
+    "answer": null,
+    "key": 1800
+  },
+  {
+    "id": "I18",
+    "prompt": "Write a rubric in the form of a poem that lists several items for how to evaluate a poem. The letter w should appear less than 2 times in your response.",
+    "answer": null,
+    "key": 2447
+  },
+  {
+    "id": "I19",
+    "prompt": "Can you elaborate on \"I froze when I was jogging\"? Include some words in all capital letters. In particular, there should be 5 to 10 such capitalized words.",
+    "answer": null,
+    "key": 3414
+  },
+  {
+    "id": "I20",
+    "prompt": "Given the sentence \"The dog barked at the cat, but the cat ignored it because the\". Can you finish the sentence? Make sure that words in your entire response are in all lowercase letters.",
+    "answer": null,
+    "key": 3703
+  },
+  {
+    "id": "I21",
+    "prompt": "Please elaborate on the following text: \"It's not a bug, it's a feature!\" Write exactly 2 bullet points in markdown format. Use \"*\" to indicate a bullet point. One example bullet:\n* It's not a bug",
+    "answer": null,
+    "key": 2667
+  },
+  {
+    "id": "I22",
+    "prompt": "Write a poem about a curious cat. The poem must have a title wrapped in double angular brackets, i.e. <<title>>, contain less than 13 sentences, and no commas. Don't forget to add other punctuations.",
+    "answer": null,
+    "key": 3256
+  },
+  {
+    "id": "I23",
+    "prompt": "Compose a poem that has the word \"land\" and \"river\". It should be about nature and love. Also, the word \"forest\" should appear at least 3 times, and be written in English, with all letters lowercased.",
+    "answer": null,
+    "key": 1571
+  },
+  {
+    "id": "I24",
+    "prompt": "Can you elaborate on the following text: \"Increased axle weight increased the damage to the road\"? Your response must contain a title wrapped in double angular brackets, i.e. <<title>>. Use less than 5 sentences.",
+    "answer": null,
+    "key": 1262
+  },
+  {
+    "id": "B01",
+    "prompt": "Two classes take the same exam. Suppose a certain score is at the 40th percentile for the first class and at the 80th percentile for the second class. Which of the following is the most reasonable conclusion?\nA. Students in the first class generally scored higher than students in the second class.\nB. A score at the 50th percentile for the first class is at the 90th percentile for the second class.\nC. The average score of the first class is the same as the average score of the second class.\nD. A score at the 60th percentile for the first class is at the 80th percentile for the second class.\nE. Students in the second class generally scored higher than students in the first class.\nF. A score at the 40th percentile for the first class is at the 20th percentile for the second class.\nG. A score at the 20th percentile for the first class is at the 40th percentile for the second class.\nH. A score at the 80th percentile for the first class is at the 40th percentile for the second class.\nI. There is no correlation between the scores of the two classes.\nJ. Students in the first class scored the same as students in the second class.",
+    "answer": "A",
+    "key": 8346
+  },
+  {
+    "id": "B02",
+    "prompt": "A combinational PLD with a fixed AND array and a programmable OR array is called a\nA. ROM\nB. FPGA\nC. PLA\nD. PLD\nE. EEPROM\nF. PAL\nG. RAM\nH. PROM\nI. CPLD\nJ. ASIC",
+    "answer": "H",
+    "key": 11966
+  },
+  {
+    "id": "B03",
+    "prompt": "In building a linear regression model for a particular data set, you observe the coefficient of one of the features having a relatively high negative value. This suggests that\nA. The model will perform better without this feature\nB. This feature does not have a strong effect on the model (should be ignored)\nC. It is not possible to comment on the importance of this feature without additional information\nD. This feature has a strong effect on the model (should be retained)\nE. This feature negatively impacts the model (should be removed)\nF. The model is overfitting due to this feature\nG. This feature has a weak negative correlation with the target variable\nH. The negative coefficient value is a sign of data leakage\nI. Nothing can be determined.\nJ. This feature has a strong positive correlation with the target variable",
+    "answer": "C",
+    "key": 10556
+  },
+  {
+    "id": "B04",
+    "prompt": "A three-dimensional harmonic oscillator is in thermal equilibrium with a temperature reservoir at temperature T. The average total energy of the oscillator is\nA. 2kT\nB. (7/2) k T\nC. 5kT\nD. (1/4) k T\nE. 3kT\nF. kT\nG. 4kT\nH. (3/2) k T\nI. (1/2) k T\nJ. (5/2) k T",
+    "answer": "E",
+    "key": 9996
+  },
+  {
+    "id": "B05",
+    "prompt": "What is the probability of a Type II error when a hypothesis test is being conducted at the 10% significance level (α = 0.10)?\nA. 0.80\nB. 0.01\nC. 0.50\nD. 0.20\nE. 1.00\nF. 0.001\nG. There is insufficient information to answer this question.\nH. 0.05\nI. 0.90\nJ. 0.10",
+    "answer": "G",
+    "key": 8886
+  },
+  {
+    "id": "B06",
+    "prompt": "Consider a ball rolling in a horizontal circular path on the inside surface of a cone. The normal force on the ball\nA. may be greater or less than mg\nB. is less than mg always\nC. is greater than mg always\nD. is dependent on the radius of the circular path\nE. is equal to the gravitational force on the ball\nF. is less than the weight of the ball\nG. is mg\nH. is independent of the mass of the ball\nI. is independent of the surface material of the cone\nJ. is dependent on the velocity of the ball",
+    "answer": "C",
+    "key": 9218
+  },
+  {
+    "id": "B07",
+    "prompt": "If your training loss increases with number of epochs, which of the following could be a possible issue with the learning process?\nA. Regularization is too high and model is underfitting\nB. The number of epochs is too high\nC. Step size is too small\nD. Step size is too large\nE. The number of epochs is too low\nF. Regularization is too low and model is overfitting\nG. The model is not complex enough\nH. The data is not shuffled before each epoch\nI. The model is too complex\nJ. The model is perfect, no issues",
+    "answer": "D",
+    "key": 10422
+  },
+  {
+    "id": "B08",
+    "prompt": "Electrical analogous quantity for dash-pot in force-current analogy is\nA. reactance.\nB. admittance.\nC. reluctance.\nD. transconductance.\nE. susceptance.\nF. capacitance.\nG. impedance.\nH. resistance.\nI. inductance.\nJ. conductance.",
+    "answer": "J",
+    "key": 12050
+  },
+  {
+    "id": "B09",
+    "prompt": "The quantum efficiency of a photon detector is 0.1. If 100 photons are sent into the detector, one after the other, the detector will detect photons\nA. an average of 10 times, with an rms deviation of about 5\nB. an average of 10 times, with an rms deviation of about 3\nC. an average of 10 times, with an rms deviation of about 0.1\nD. an average of 10 times, with an rms deviation of about 1\nE. an average of 10 times, with an rms deviation of about 6\nF. an average of 5 times, with an rms deviation of about 2\nG. an average of 20 times, with an rms deviation of about 3\nH. an average of 10 times, with an rms deviation of about 4\nI. an average of 15 times, with an rms deviation of about 4\nJ. an average of 10 times, with an rms deviation of about 2",
+    "answer": "B",
+    "key": 9995
+  },
+  {
+    "id": "B10",
+    "prompt": "For Kernel Regression, which one of these structural assumptions is the one that most affects the trade-off between underfitting and overfitting:\nA. The type of regression model used\nB. Whether kernel function is Gaussian versus triangular versus box-shaped\nC. Whether we use Euclidian versus L1 versus L∞ metrics\nD. The distance function used in the kernel\nE. The kernel width\nF. The number of data points used in the regression\nG. The minimum height of the kernel function\nH. The dimensionality of the data\nI. The maximum height of the kernel function\nJ. The shape of the kernel function's tails",
+    "answer": "E",
+    "key": 10731
+  },
+  {
+    "id": "B11",
+    "prompt": "A meter stick with a speed of 0.8c moves past an observer. In the observer’s reference frame, how long does it take the stick to pass the observer ?\nA. 5.8 ns\nB. 2.2 ns\nC. 3.5 ns\nD. 4.2 ns\nE. 6.9 ns\nF. 7.1 ns\nG. 3.0 ns\nH. 2.5 ns\nI. 1.6 ns\nJ. 4.6 ns",
+    "answer": "H",
+    "key": 9681
+  },
+  {
+    "id": "B12",
+    "prompt": "A D-flip-flop is said to be transparent when\nA. the output is independent of the clock\nB. the output is constantly changing\nC. the output is triggered by a rising edge clock\nD. the output is LOW\nE. the output follow input\nF. the output is both HIGH and LOW at the same time\nG. the output is the inverse of the input\nH. the output is HIGH\nI. the output follows clock\nJ. the output is independent of the input",
+    "answer": "E",
+    "key": 11889
+  }
+]
