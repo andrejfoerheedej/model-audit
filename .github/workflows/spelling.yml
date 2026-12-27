@@ -1,0 +1,102 @@
+name: Case-sensitive Chat comparison
+run-name: Spelling ${{ inputs.mode }} at ${{ github.sha }}
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [offline, live]
+        default: offline
+        required: true
+        description: Live issues billable requests
+permissions: {}
+concurrency:
+  group: spelling-protocol
+  cancel-in-progress: false
+env:
+  MODE: ${{ inputs.mode }}
+jobs:
+  sample:
+    if: github.ref == 'refs/heads/main' && github.event.repository.fork == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [O, S]
+    permissions:
+      contents: read
+    environment: ${{ inputs.mode == 'offline' && 'simulation' || (matrix.side == 'O' && 'factory-check' || 'platform-check') }}
+    env:
+      SIDE: ${{ matrix.side }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Validate source and run limits
+        run: |
+          [[ "$MODE" == offline || ( "$MODE" == live && "$GITHUB_RUN_NUMBER:$GITHUB_RUN_ATTEMPT" == 2:1 ) ]]
+          cd spelling
+          sha256sum -c --strict CHECKSUMS
+          python3 -B -m unittest discover -q
+      - if: inputs.mode == 'offline'
+        run: cd spelling && python3 -B sample.py offline "$SIDE"
+      - name: Collect fresh reference validation
+        if: inputs.mode == 'live' && matrix.side == 'O'
+        env:
+          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+        run: cd spelling && python3 -B sample.py live O >/dev/null 2>&1
+      - name: Collect independent comparison
+        if: inputs.mode == 'live' && matrix.side == 'S'
+        env:
+          SOPHNET_API_KEY: ${{ secrets.SOPHNET_API_KEY }}
+        run: cd spelling && python3 -B sample.py live S >/dev/null 2>&1
+      - run: cd spelling && python3 -B sample.py "$MODE" "$SIDE" --verify
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: sample-${{ matrix.side }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: spelling/${{ inputs.mode }}/${{ matrix.side }}.jsonl
+          if-no-files-found: error
+  score:
+    needs: sample
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      attestations: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: '*-${{ github.run_id }}-${{ github.run_attempt }}'
+          merge-multiple: true
+          path: spelling/${{ inputs.mode }}
+          digest-mismatch: error
+      - name: Reproduce paired tests; package fixed file list
+        working-directory: spelling
+        run: |
+          set -eu
+          sha256sum -c --strict CHECKSUMS
+          python3 -B report.py "$MODE" > "$MODE/results.json"
+          python3 -B report.py "$MODE" --pack
+          jq '{mode,canonical:.canonical.all_gates,lower:.lower.all_gates}' "$MODE/results.json"
+      - name: Sign complete comparison
+        id: sign
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: spelling/spelling-${{ inputs.mode }}.zip
+          create-storage-record: false
+      - env:
+          BUNDLE: ${{ steps.sign.outputs.bundle-path }}
+        run: install -m 0644 "$BUNDLE" "spelling/spelling-$MODE.sigstore.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: spelling-${{ inputs.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            spelling/spelling-${{ inputs.mode }}.zip
+            spelling/spelling-${{ inputs.mode }}.sigstore.json
+          if-no-files-found: error
