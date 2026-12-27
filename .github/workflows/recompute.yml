@@ -1,0 +1,48 @@
+name: Anonymous aggregate verification
+run-name: Recompute published statistics at ${{ github.sha }}
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && github.event.repository.fork == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Run tests and recompute from aggregates only
+        run: |
+          set -euo pipefail
+          cd audit
+          python3 -B -m unittest -v test_recompute
+          python3 -B recompute.py > results.json
+          python3 -B -m json.tool results.json > /dev/null
+          cat results.json
+          python3 -B bundle.py
+      - name: Attest the recomputation bundle
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        id: attest
+        with:
+          subject-path: audit/aggregate-review.zip
+          create-storage-record: false
+      - name: Prepare signature
+        env:
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: install -m 0644 "$BUNDLE" audit/aggregate-review.sigstore.json
+      - name: Upload reproducible result and signature
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: aggregate-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            audit/aggregate-review.zip
+            audit/aggregate-review.sigstore.json
+          compression-level: 0
+          retention-days: 90
+          if-no-files-found: error

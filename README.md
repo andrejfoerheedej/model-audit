@@ -6,6 +6,10 @@
 
 这是响应中 `prompt_tokens` 的事后观察。未核对账单，不能认定多收费。两端 M4 的同题输入计数波动均不超过 13 个 token。
 
+[复算工作流](https://github.com/andrejfoerheedej/model-audit/actions/workflows/recompute.yml) · [下载签名产物](https://github.com/andrejfoerheedej/model-audit/releases/tag/aggregate-v1) · [输入计数表](audit/input-counts.csv) · [复算方法](audit/METHOD.md)
+
+**签名范围**　该工作流只复算已公开的匿名汇总数据，不调用模型。签名可验证复算产物来自本仓库，无法验证原始采样来源、请求字节或逐条评分。
+
 ## M4 有没有被换成 M3？
 
 **这次测试不支持这个指控。** SophNet M4 与原厂 M4 的回答分布有差异，与原厂 M3 也有差异。按本次检验的距离估计，前者更近。行为指纹不能认证底层权重。
