@@ -19,6 +19,12 @@
 
 两题复验加入了选项倒序。平台 M4 与原厂 M4 在 Chat 和 Messages 上分别 **72/72 同选**。再按标准拼写和全小写分组复验，每组 48/48 同选。这些是同两道题的重复采样，不能排除其他时间、接口或请求出现过降级。
 
+## AIME 2025 全量成绩
+
+只请求 SophNet MiniMax-M4，按最终整数精确判分，AIME I 和 II 各 **15/15**，全 30 题有效，无 429 重试。公开题可能进入训练数据，未找到 MiniMax 同口径官方分数。此项不能用来认定模型身份。
+
+[判分与题库版本](aime/README.md) · [实测运行](https://github.com/andrejfoerheedej/model-audit/actions/runs/52236062512) · [下载原始签名产物](https://github.com/andrejfoerheedej/model-audit/releases/tag/aime-2025-v1)
+
 ## 输入计量与回答为什么一起变？
 
 第一轮的 8 道留出题，平台 M3 每题都出现两档输入计数。第二轮平台 M3 低计数的 13 次中有 8 次选了原厂 M3 的特征答案，高计数的 59 次中一次也没有。低计数都集中在前半段。[分题对照](evidence/strata.md)
